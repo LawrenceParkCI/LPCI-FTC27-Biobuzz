@@ -137,32 +137,32 @@ public class ChassisMotors {
 
         double circumference = 3.14 * 3.94;
         double rotations = -inches/circumference;
-        int encoderTarget = (int)(rotations*getFrontLeftTicksPerSec());
+        int encoderTarget = (int)(rotations*460.8);
 
-        back_left_motor.setTargetPosition(encoderTarget);
+        back_left_motor.setTargetPosition(-encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
         front_right_motor.setTargetPosition(encoderTarget);
-        front_left_motor.setTargetPosition(encoderTarget);
+        front_left_motor.setTargetPosition(-encoderTarget);
         setBackRightMotor(-speed);
         setBackLeftMotor(-speed);
 
         setFrontRightMotor(-speed);
         setFrontLeftMotor(-speed);
 
-//        back_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-//        back_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-//        front_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-//        front_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-//
-//        while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
-//        front_left_motor.isBusy() || front_right_motor.isBusy()) {
-//            setBackRightMotor(-speed);
-//            setBackLeftMotor(-speed);
-//
-//            setFrontRightMotor(-speed);
-//            setFrontLeftMotor(-speed);
-//        }
-//        stopAllMotors();
+        back_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+        back_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+        front_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+        front_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
+
+        while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
+        front_left_motor.isBusy() || front_right_motor.isBusy()) {
+            setBackRightMotor(-speed);
+            setBackLeftMotor(-speed);
+
+            setFrontRightMotor(-speed);
+            setFrontLeftMotor(-speed);
+        }
+        stopAllMotors();
    }
 
     public void moveForwardDistance(double speed,double inches) {
@@ -174,11 +174,11 @@ public class ChassisMotors {
 
         double circumference = 3.14 * 3.94;
         double rotations = inches/circumference;
-        int encoderTarget = (int)(rotations*getFrontLeftTicksPerSec());
+        int encoderTarget = (int)(rotations*460.8);
 
         back_left_motor.setTargetPosition(encoderTarget);
-        back_right_motor.setTargetPosition(encoderTarget);
-        front_right_motor.setTargetPosition(encoderTarget);
+        back_right_motor.setTargetPosition(-encoderTarget);
+        front_right_motor.setTargetPosition(-encoderTarget);
         front_left_motor.setTargetPosition(encoderTarget);
         setBackRightMotor(speed);
         setBackLeftMotor(speed);
@@ -194,9 +194,9 @@ public class ChassisMotors {
         while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
                 front_left_motor.isBusy() || front_right_motor.isBusy()) {
             setBackRightMotor(speed);
-            setBackLeftMotor(speed);
+            setBackLeftMotor(-speed);
 
-            setFrontRightMotor(speed);
+            setFrontRightMotor(-speed);
             setFrontLeftMotor(speed);
         }
         stopAllMotors();
