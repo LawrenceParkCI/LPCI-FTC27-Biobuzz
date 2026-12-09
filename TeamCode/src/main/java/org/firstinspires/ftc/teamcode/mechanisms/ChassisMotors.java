@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 
@@ -128,7 +129,7 @@ public class ChassisMotors {
         setFrontRightMotor(-speed);
     }
 
-    public void moveBackwardDistance(double speed,double inches) {
+    public void moveBackwardDistance(double speed, double inches, Telemetry telemetry) {
         stopAllMotors();
         back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         back_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
@@ -139,65 +140,69 @@ public class ChassisMotors {
         double rotations = -inches/circumference;
         int encoderTarget = (int)(rotations*460.8);
 
-        back_left_motor.setTargetPosition(-encoderTarget);
+        back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
         front_right_motor.setTargetPosition(encoderTarget);
-        front_left_motor.setTargetPosition(-encoderTarget);
-        setBackRightMotor(-speed);
-        setBackLeftMotor(-speed);
-
-        setFrontRightMotor(-speed);
-        setFrontLeftMotor(-speed);
+        front_left_motor.setTargetPosition(encoderTarget);
 
         back_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         back_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         front_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         front_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
 
-        while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
-        front_left_motor.isBusy() || front_right_motor.isBusy()) {
-            setBackRightMotor(-speed);
-            setBackLeftMotor(-speed);
-
-            setFrontRightMotor(-speed);
-            setFrontLeftMotor(-speed);
-        }
-        stopAllMotors();
-   }
-
-    public void moveForwardDistance(double speed,double inches) {
-        stopAllMotors();
-        back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        back_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        front_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-
-        double circumference = 3.14 * 3.94;
-        double rotations = inches/circumference;
-        int encoderTarget = (int)(rotations*460.8);
-
-        back_left_motor.setTargetPosition(encoderTarget);
-        back_right_motor.setTargetPosition(-encoderTarget);
-        front_right_motor.setTargetPosition(-encoderTarget);
-        front_left_motor.setTargetPosition(encoderTarget);
         setBackRightMotor(speed);
         setBackLeftMotor(speed);
 
         setFrontRightMotor(speed);
         setFrontLeftMotor(speed);
 
+        while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
+        front_left_motor.isBusy() || front_right_motor.isBusy()) {
+            telemetry.addData("FL", front_left_motor.getCurrentPosition());
+            telemetry.addData("FR", front_right_motor.getCurrentPosition());
+            telemetry.addData("BL", back_left_motor.getCurrentPosition());
+            telemetry.addData("BR", back_right_motor.getCurrentPosition());
+
+            telemetry.update();
+        }
+        stopAllMotors();
+   }
+
+    public void moveForwardDistance(double speed,double inches, Telemetry telemetry) {
+        stopAllMotors();
+        back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        back_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        front_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+
+        double circumference = 3.14 * 3.7;
+        double rotations = inches/circumference;
+        int encoderTarget = (int)(rotations*460.8);
+
+        back_left_motor.setTargetPosition(encoderTarget);
+        back_right_motor.setTargetPosition(encoderTarget);
+        front_right_motor.setTargetPosition(encoderTarget);
+        front_left_motor.setTargetPosition(encoderTarget);
+
         back_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         back_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         front_left_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
         front_right_motor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
 
+        setBackRightMotor(speed);
+        setBackLeftMotor(speed);
+
+        setFrontRightMotor(speed);
+        setFrontLeftMotor(speed);
+
         while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
                 front_left_motor.isBusy() || front_right_motor.isBusy()) {
-            setBackRightMotor(speed);
-            setBackLeftMotor(-speed);
+                telemetry.addData("FL", front_left_motor.getCurrentPosition());
+                telemetry.addData("FR", front_right_motor.getCurrentPosition());
+                telemetry.addData("BL", back_left_motor.getCurrentPosition());
+                telemetry.addData("BR", back_right_motor.getCurrentPosition());
 
-            setFrontRightMotor(-speed);
-            setFrontLeftMotor(speed);
+                telemetry.update();
         }
         stopAllMotors();
     }

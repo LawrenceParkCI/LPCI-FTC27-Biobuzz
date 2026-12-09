@@ -123,7 +123,7 @@ public class TeleOpMode1 extends OpMode {
         chassisMotors.setFrontRightMotor(frontRightPower);
         chassisMotors.setBackRightMotor(backRightPower);
         chassisMotors.setBackLeftMotor(backLeftPower);
-
+        telemetry.clearAll();
         telemetry.addData("Status", "Running");
         telemetry.addData("Drive Mode", reversedDrive ? "REVERSED" : "NORMAL");
         telemetry.addData("LX", gamepad1.left_stick_x);
@@ -132,6 +132,6 @@ public class TeleOpMode1 extends OpMode {
         telemetry.addData("RY", gamepad1.right_stick_y);
         telemetry.addData("nectar rpm:", flywheelMotors.getTopRPM());
         telemetry.addData("pollen rpm:", flywheelMotors.getBotRPM());
-
+        telemetry.update();
     }
 }
