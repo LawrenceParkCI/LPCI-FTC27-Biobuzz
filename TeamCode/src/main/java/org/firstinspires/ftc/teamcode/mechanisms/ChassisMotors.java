@@ -17,6 +17,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class ChassisMotors {
     private DcMotorEx front_right_motor, front_left_motor, back_right_motor, back_left_motor; //Chassis motors
     double encoderCPM = 460.8;
+    double startTicks = 0.0;
+    double wheelSize = 3.7;
     public static final double MAX_RPM = 300;
     private final PIDFController[] wheelPIDs = {
             new PIDFController(0), new PIDFController(0), new PIDFController(0), new PIDFController(0)
@@ -136,9 +138,9 @@ public class ChassisMotors {
         front_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
-        double circumference = 3.14 * 3.94;
+        double circumference = Math.PI * wheelSize;
         double rotations = -inches/circumference;
-        int encoderTarget = (int)(rotations*460.8);
+        int encoderTarget = (int)(rotations*encoderCPM);
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -175,9 +177,9 @@ public class ChassisMotors {
         front_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
-        double circumference = 3.14 * 3.7;
+        double circumference = Math.PI * wheelSize;
         double rotations = inches/circumference;
-        int encoderTarget = (int)(rotations*460.8);
+        int encoderTarget = (int)(rotations*encoderCPM);
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -218,6 +220,45 @@ public class ChassisMotors {
     public double getBackRightTicksPerSec() {
         return back_right_motor.getVelocity();
     }
+
+    public double getFrontLeftTicks() {
+        return front_left_motor.getCurrentPosition();
+    }
+    public double getFrontRightTicks() {
+        return front_right_motor.getCurrentPosition();
+    }
+    public double getBackLeftTicks() {
+        return back_left_motor.getCurrentPosition();
+    }
+    public double getBackRightTicks() {
+        return back_right_motor.getCurrentPosition();
+    }
+    public double getFrontLeftTicksTravelled(){
+        return getFrontLeftTicks() - startTicks;
+    }
+    public double getFrontRightTicksTravelled(){
+        return getFrontRightTicks() - startTicks;
+    }
+    public double getBackLeftTicksTravelled(){
+        return getBackLeftTicks() - startTicks;
+    }
+    public double getBackRightTicksTravelled(){
+        return getBackRightTicks() - startTicks;
+    }
+    public double getFrontLeftInTravelled(){
+        return (getFrontLeftTicksTravelled() - startTicks)/encoderCPM*wheelSize;
+    }
+    public double getFrontRightInTravelled(){
+        return (getFrontRightTicksTravelled() - startTicks)/encoderCPM*wheelSize;
+    }
+    public double getBackLeftInTravelled(){
+        return (getBackLeftTicksTravelled() - startTicks)/encoderCPM*wheelSize;
+    }
+    public double getBackRightInTravelled(){
+        return (getBackRightTicksTravelled() - startTicks)/encoderCPM*wheelSize;
+    }
+
+
 
     public double getFrontLeftRPM() {
         return ((getFrontLeftTicksPerSec()/encoderCPM) * 60);

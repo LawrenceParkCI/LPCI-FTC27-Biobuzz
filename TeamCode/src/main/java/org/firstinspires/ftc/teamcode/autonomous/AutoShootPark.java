@@ -70,6 +70,12 @@ public class AutoShootPark extends LinearOpMode {
             motors.turnLeft(0.5, 90);
             sleep(1000);
             motors.moveForwardDistance(0.3, 2, telemetry);
+            telemetry.clear();
+            telemetry.addData("Left Front Motor Forward Cm", motors.getFrontLeftInTravelled()*2.54);
+            telemetry.addData("Right Front Motor Forward Cm", motors.getFrontRightInTravelled()*2.54);
+            telemetry.addData("Left Back Motor Forward Cm", motors.getBackLeftInTravelled()*2.54);
+            telemetry.addData("Right Back Motor Forward Cm", motors.getBackRightInTravelled()*2.54);
+            telemetry.update();
         }
     }
 

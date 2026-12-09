@@ -25,6 +25,12 @@ public class AutonomousParkRight extends LinearOpMode {
             motors.moveBackward(0.45);
             sleep(2500);
             motors.stopAllMotors();
+            telemetry.clear();
+            telemetry.addData("Left Front Motor Forward Cm", motors.getFrontLeftInTravelled()*2.54);
+            telemetry.addData("Right Front Motor Forward Cm", motors.getFrontRightInTravelled()*2.54);
+            telemetry.addData("Left Back Motor Forward Cm", motors.getBackLeftInTravelled()*2.54);
+            telemetry.addData("Right Back Motor Forward Cm", motors.getBackRightInTravelled()*2.54);
+            telemetry.update();
         }
     }
 }

@@ -20,7 +20,7 @@ public class AutonomousShootPath extends LinearOpMode {
         intake.init(hardwareMap);
         double nectarGoalRPM = 3100;
         double pollenGoalRPM = 2950;
-
+        telemetry.addData("Status", "Initialized");
         waitForStart();
 
         if (opModeIsActive()){
@@ -53,6 +53,12 @@ public class AutonomousShootPath extends LinearOpMode {
             motors.moveBackward(0.2);
             sleep(5000);
             motors.stopAllMotors();
+            telemetry.clear();
+            telemetry.addData("Left Front Motor Forward Cm", motors.getFrontLeftInTravelled()*2.54);
+            telemetry.addData("Right Front Motor Forward Cm", motors.getFrontRightInTravelled()*2.54);
+            telemetry.addData("Left Back Motor Forward Cm", motors.getBackLeftInTravelled()*2.54);
+            telemetry.addData("Right Back Motor Forward Cm", motors.getBackRightInTravelled()*2.54);
+            telemetry.update();
 
         }
     }
