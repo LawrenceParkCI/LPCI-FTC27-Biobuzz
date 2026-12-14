@@ -158,8 +158,8 @@ public class ChassisMotors {
         setFrontRightMotor(speed);
         setFrontLeftMotor(speed);
 
-        while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
-        front_left_motor.isBusy() || front_right_motor.isBusy()) {
+        while (back_left_motor.isBusy() && back_right_motor.isBusy() &&
+        front_left_motor.isBusy() && front_right_motor.isBusy()) {
             telemetry.addData("FL", front_left_motor.getCurrentPosition());
             telemetry.addData("FR", front_right_motor.getCurrentPosition());
             telemetry.addData("BL", back_left_motor.getCurrentPosition());
