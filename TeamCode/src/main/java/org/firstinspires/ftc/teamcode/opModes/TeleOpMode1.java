@@ -51,7 +51,7 @@ public class TeleOpMode1 extends OpMode {
 
         // ------------- SHOOTERS ----------- //
         double nectarGoalRPM = 3000;
-        double pollenGoalRPM = 2120;
+        double pollenGoalRPM = 3000;
 
         double idleGoal = 1000;
 

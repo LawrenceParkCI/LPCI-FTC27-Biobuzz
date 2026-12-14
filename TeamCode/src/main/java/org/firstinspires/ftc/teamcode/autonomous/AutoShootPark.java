@@ -15,8 +15,6 @@ public class AutoShootPark extends LinearOpMode {
     FlywheelMotors flyWheels = new FlywheelMotors();
     Servos servos = new Servos();
     IntakeMotors intake = new IntakeMotors();
-    private Telemetry telemetry;
-
     @Override
     public void runOpMode() {
 
