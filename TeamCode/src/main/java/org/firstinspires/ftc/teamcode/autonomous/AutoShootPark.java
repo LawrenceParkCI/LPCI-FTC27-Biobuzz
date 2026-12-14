@@ -15,6 +15,7 @@ public class AutoShootPark extends LinearOpMode {
     FlywheelMotors flyWheels = new FlywheelMotors();
     Servos servos = new Servos();
     IntakeMotors intake = new IntakeMotors();
+    private Telemetry telemetry;
 
     @Override
     public void runOpMode() {
@@ -22,8 +23,6 @@ public class AutoShootPark extends LinearOpMode {
         motors.init(hardwareMap);
         flyWheels.init(hardwareMap);
         servos.init(hardwareMap);
-        intake.init(hardwareMap);
-        telemetry.clear();
 
         //RPM FOR SHOOTER
         double nectarGoalRPM = 3000;
