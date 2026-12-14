@@ -25,10 +25,6 @@ public class AutoShootPark extends LinearOpMode {
         intake.init(hardwareMap);
         telemetry.clear();
 
-        double circumference = Math.PI * 3.7;
-        double rotations = 1/circumference;
-        int encoderTarget = (int)(rotations*460.8);
-
         //RPM FOR SHOOTER
         double nectarGoalRPM = 3000;
         double pollenGoalRPM = 2120;
@@ -75,13 +71,13 @@ public class AutoShootPark extends LinearOpMode {
             motors.turnLeft(0.5, 90);
             sleep(1000);
             motors.moveForwardDistance(0.3, 2, telemetry);
-            telemetry.clear();
-            telemetry.addData("Target: ", encoderTarget);
-            telemetry.addData("Left Front Motor Forward Cm", motors.getFrontLeftInTravelled()*2.54);
-            telemetry.addData("Right Front Motor Forward Cm", motors.getFrontRightInTravelled()*2.54);
-            telemetry.addData("Left Back Motor Forward Cm", motors.getBackLeftInTravelled()*2.54);
-            telemetry.addData("Right Back Motor Forward Cm", motors.getBackRightInTravelled()*2.54);
-            telemetry.update();
+//            telemetry.clear();
+//            telemetry.addData("Target: ", encoderTarget);
+//            telemetry.addData("Left Front Motor Forward Cm", motors.getFrontLeftInTravelled()*2.54);
+//            telemetry.addData("Right Front Motor Forward Cm", motors.getFrontRightInTravelled()*2.54);
+//            telemetry.addData("Left Back Motor Forward Cm", motors.getBackLeftInTravelled()*2.54);
+//            telemetry.addData("Right Back Motor Forward Cm", motors.getBackRightInTravelled()*2.54);
+//            telemetry.update();
         }
     }
 

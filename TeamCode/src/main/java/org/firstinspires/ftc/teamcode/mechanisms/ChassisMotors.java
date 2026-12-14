@@ -160,6 +160,7 @@ public class ChassisMotors {
 
         while (back_left_motor.isBusy() && back_right_motor.isBusy() &&
         front_left_motor.isBusy() && front_right_motor.isBusy()) {
+            telemetry.addData("Target: ", encoderTarget);
             telemetry.addData("FL", front_left_motor.getCurrentPosition());
             telemetry.addData("FR", front_right_motor.getCurrentPosition());
             telemetry.addData("BL", back_left_motor.getCurrentPosition());
