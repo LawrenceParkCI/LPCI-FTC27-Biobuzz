@@ -50,7 +50,7 @@ public class WheelPIDFTuning extends OpMode {
 
     @Override
     public void loop() {
-        //----------selection----------
+        //----------selection----------//
         if (gamepad1.leftBumperWasPressed()) wheel = (wheel + 3) % 4;
         if (gamepad1.rightBumperWasPressed()) wheel = (wheel + 1) % 4;
         if (gamepad1.yWasPressed()) param = (param + 1) % PARAM_NAMES.length;
@@ -62,7 +62,7 @@ public class WheelPIDFTuning extends OpMode {
         }
         double step = increments[incrementIdx];
 
-        //----------change selected value----------
+        //----------change selected value----------//
         if (gamepad1.dpadUpWasPressed()) {
             gains[param][wheel] += step;
         }
@@ -70,7 +70,7 @@ public class WheelPIDFTuning extends OpMode {
             gains[param][wheel] = Math.max(0, gains[param][wheel] - step);
         }
 
-        //----------goal RPM----------
+        //----------goal RPM----------//
         if (gamepad1.a && !gamepad1.start) {
             goalRPM = GOAL_A;
         } else if (gamepad1.b && !gamepad1.start) {
@@ -87,7 +87,7 @@ public class WheelPIDFTuning extends OpMode {
             lastWheel = wheel;
         }
 
-        //----------run the selected wheel----------
+        //----------run the selected wheel----------//
         double rpm = chassis.getWheelRPM(wheel);
         double power = 0;
 
@@ -110,7 +110,7 @@ public class WheelPIDFTuning extends OpMode {
         telemetry.addData("Error", "%.1f", goalRPM - rpm);
         telemetry.addData("Power", "%.3f", power);
         telemetry.addData("Ticks per Sec", "%.0f", chassis.getWheelTicksPerSec(wheel));
-        telemetry.addLine("--- ALL WHEELS (copy these when done) ---");
+        telemetry.addLine("---ALL WHEELS---");
         for (int i = 0; i < 4; i++) {
             telemetry.addData(WHEEL_SHORT[i], "kS %.4f  kV %.6f  kP %.6f  kI %.6f  kD %.6f",
                     gains[KS][i], gains[KV][i], gains[KP][i], gains[KI][i], gains[KD][i]);

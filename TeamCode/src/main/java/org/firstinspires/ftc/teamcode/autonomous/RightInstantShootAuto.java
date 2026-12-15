@@ -28,8 +28,8 @@ public class RightInstantShootAuto extends LinearOpMode {
             motors.turnRight(0.5, 90);
             sleep(500);
             motors.stopAllMotors();
-            flyWheel.setBotMotorRPM(pollenGoalRPM);
-            flyWheel.setTopMotorRPM(nectarGoalRPM);
+            flyWheel.setPollenMotorRPM(pollenGoalRPM);
+            flyWheel.setNectarMotorRPM(nectarGoalRPM);
             sleep(7000);
             flyWheel.stopMotors();
             telemetry.clear();

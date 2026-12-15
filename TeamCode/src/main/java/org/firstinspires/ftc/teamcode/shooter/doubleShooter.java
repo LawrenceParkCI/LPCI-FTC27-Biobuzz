@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.shooter;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -20,20 +19,20 @@ public class doubleShooter extends OpMode {
         double pollenGoalRPM = 4000;
 
         if (gamepad1.a) {
-            flywheel.setBotMotorRPM(pollenGoalRPM);
+            flywheel.setPollenMotorRPM(pollenGoalRPM);
         }
         if (gamepad1.b) {
 
-            flywheel.setTopMotorRPM(nectarGoalRPM);
+            flywheel.setNectarMotorRPM(nectarGoalRPM);
         }
         if (gamepad1.x) {
-            flywheel.stopBotMotor();
+            flywheel.stopPollenMotor();
         }
         if (gamepad1.y) {
-            flywheel.stopTopMotor();
+            flywheel.stopNectarMotor();
 
-            telemetry.addData("Top RPM:", flywheel.getTopRPM());
-            telemetry.addData("Bot RPM:", flywheel.getBotRPM());
+            telemetry.addData("Top RPM:", flywheel.getNectarRPM());
+            telemetry.addData("Bot RPM:", flywheel.getPollenRPM());
         }
     }
 }

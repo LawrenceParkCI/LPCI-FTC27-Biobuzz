@@ -44,13 +44,13 @@ public class kVTunerBot extends OpMode {
         if (gamepad1.dpadDownWasPressed()) {kV -= currentIdx;}
 
         double power = (kV * goalRPM) + kS;
-        flywheel.setTopMotorPower(power);
+        flywheel.setNectarMotorPower(power);
 
         telemetry.addData("Step", "%.6f", currentIdx);
         telemetry.addData("kS", "%.6f", kS);
         telemetry.addData("kV", "%.6f", kV);
-        telemetry.addData("RPM", flywheel.getTopRPM());
-        telemetry.addData("Ticks per Sec", flywheel.getTopTicksPerSec());
+        telemetry.addData("RPM", flywheel.getNectarRPM());
+        telemetry.addData("Ticks per Sec", flywheel.getNectarTicksPerSec());
 
     }
 }

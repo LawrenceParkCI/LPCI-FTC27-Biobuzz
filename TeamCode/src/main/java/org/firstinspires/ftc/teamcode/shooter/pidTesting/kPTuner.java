@@ -44,15 +44,15 @@ public class kPTuner extends OpMode {
         if (gamepad1.dpadDownWasPressed()) {kP1 -= currentIdx;}
 
         double feedForward = (kV1 * goalRPM) + kS1;
-        double error = goalRPM - flywheel.getBotRPM();
+        double error = goalRPM - flywheel.getPollenRPM();
         double feedBack = error * kP1;
 
-        flywheel.setBotMotorPower(feedForward + feedBack);
+        flywheel.setPollenMotorPower(feedForward + feedBack);
 
         telemetry.addData("Step", "%.6f", currentIdx);
         telemetry.addData("kP", "%.6f", kP1);
-        telemetry.addData("RPM", flywheel.getBotRPM());
-        telemetry.addData("Ticks per Sec", flywheel.getBotTicksPerSec());
+        telemetry.addData("RPM", flywheel.getPollenRPM());
+        telemetry.addData("Ticks per Sec", flywheel.getPollenTicksPerSec());
 
     }
 }

@@ -17,16 +17,16 @@ public class BasicDriveOpMode extends OpMode {
 
     @Override
     public void loop() {
-        //gamepad inputs to direction
-        double axial = -gamepad1.left_stick_y;
-        double lateral = gamepad1.left_stick_x;
-        double yaw = -gamepad1.right_stick_x;
+        //joystick inputs to direction
+        double y = -gamepad1.left_stick_y;
+        double x = gamepad1.left_stick_x;
+        double rx = gamepad1.right_stick_x;
 
-        //each motors power relative to direction
-        double frontLeftPower  = axial + lateral - yaw;
-        double frontRightPower = axial - lateral + yaw;
-        double backLeftPower   = axial - lateral + yaw;
-        double backRightPower  = axial + lateral - yaw;
+        //each motors power relative to joystick position
+        double frontLeftPower  = y + x + rx;
+        double frontRightPower = y - x - rx;
+        double backLeftPower   = y - x + rx;
+        double backRightPower  = y + x - rx;
 
         //normalize value
         double max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
@@ -45,5 +45,11 @@ public class BasicDriveOpMode extends OpMode {
         chassisMotors.setFrontRightMotor(frontRightPower);
         chassisMotors.setBackRightMotor(backRightPower);
         chassisMotors.setBackLeftMotor(backLeftPower);
+
+        //display data on driver hub
+        telemetry.addData("Front left motor:", chassisMotors.getFrontLeftRPM());
+        telemetry.addData("Front right motor:", chassisMotors.getFrontRightRPM());
+        telemetry.addData("Back left motor:", chassisMotors.getBackLefRPM());
+        telemetry.addData("Back right motor:", chassisMotors.getBackRightRPM());
     }
 }

@@ -57,12 +57,12 @@ public class TeleOpMode1 extends OpMode {
 
         //pollen motor
         if (gamepad2.a && !gamepad2.start) {
-            flywheelMotors.setBotMotorRPM(pollenGoalRPM);
+            flywheelMotors.setPollenMotorRPM(pollenGoalRPM);
         }else if (gamepad2.b && !gamepad2.start){
-            flywheelMotors.setTopMotorRPM(nectarGoalRPM);
+            flywheelMotors.setNectarMotorRPM(nectarGoalRPM);
         }else if (gamepad2.x) {
-            flywheelMotors.stopBotMotor();
-            flywheelMotors.stopTopMotor();
+            flywheelMotors.stopPollenMotor();
+            flywheelMotors.stopNectarMotor();
         }
 
         //idling
@@ -126,12 +126,15 @@ public class TeleOpMode1 extends OpMode {
         telemetry.clearAll();
         telemetry.addData("Status", "Running");
         telemetry.addData("Drive Mode", reversedDrive ? "REVERSED" : "NORMAL");
-        telemetry.addData("LX", gamepad1.left_stick_x);
-        telemetry.addData("LY", gamepad1.left_stick_y);
-        telemetry.addData("RX", gamepad1.right_stick_x);
-        telemetry.addData("RY", gamepad1.right_stick_y);
-        telemetry.addData("nectar rpm:", flywheelMotors.getTopRPM());
-        telemetry.addData("pollen rpm:", flywheelMotors.getBotRPM());
+
+        telemetry.addData("Front left motor:", chassisMotors.getFrontLeftRPM() + "  power:" + frontLeftPower);
+        telemetry.addData("Front right motor:", chassisMotors.getFrontRightRPM() + "  power:" + frontRightPower);
+        telemetry.addData("Back left motor:", chassisMotors.getBackLefRPM()  + "  power:" + backLeftPower);
+        telemetry.addData("Back right motor:", chassisMotors.getBackRightRPM() + "  power:" + backRightPower);
+
+
+        telemetry.addData("nectar rpm:", flywheelMotors.getNectarRPM());
+        telemetry.addData("pollen rpm:", flywheelMotors.getPollenRPM());
         telemetry.update();
     }
 }

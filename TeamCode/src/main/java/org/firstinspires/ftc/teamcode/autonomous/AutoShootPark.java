@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.mechanisms.ChassisMotors;
 import org.firstinspires.ftc.teamcode.mechanisms.FlywheelMotors;
 import org.firstinspires.ftc.teamcode.mechanisms.IntakeMotors;
@@ -37,8 +36,8 @@ public class AutoShootPark extends LinearOpMode {
         if (opModeIsActive()) {
             servos.closeGate();
             //Shoot
-            flyWheels.setBotMotorRPM(pollenGoalRPM);
-            flyWheels.setTopMotorRPM(nectarGoalRPM);
+            flyWheels.setPollenMotorRPM(pollenGoalRPM);
+            flyWheels.setNectarMotorRPM(nectarGoalRPM);
             sleep(startDelay);
             servos.openGate();
 

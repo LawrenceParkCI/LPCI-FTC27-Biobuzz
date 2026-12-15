@@ -24,8 +24,8 @@ public class AutonomousShootPath extends LinearOpMode {
         waitForStart();
 
         if (opModeIsActive()){
-            flyWheel.setBotMotorRPM(pollenGoalRPM);
-            flyWheel.setTopMotorRPM(nectarGoalRPM);
+            flyWheel.setPollenMotorRPM(pollenGoalRPM);
+            flyWheel.setNectarMotorRPM(nectarGoalRPM);
             sleep(2000);
             flyWheel.stopMotors();
             motors.turnRight(0.45, 90);
@@ -41,8 +41,8 @@ public class AutonomousShootPath extends LinearOpMode {
             sleep(1000);
             motors.turnRight(0.45, 90);
             sleep(1000);
-            flyWheel.setBotMotorRPM(pollenGoalRPM);
-            flyWheel.setTopMotorRPM(nectarGoalRPM);
+            flyWheel.setPollenMotorRPM(pollenGoalRPM);
+            flyWheel.setNectarMotorRPM(nectarGoalRPM);
 
             sleep(2000);
             flyWheel.stopMotors();

@@ -16,10 +16,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class ChassisMotors {
     private DcMotorEx front_right_motor, front_left_motor, back_right_motor, back_left_motor; //Chassis motors
-    double encoderCPM = 460.8;
+    double encoderCPM = 460.8; //Motor counts per revolution
     double startTicks = 0.0;
-    double wheelSize = 3.7;
-    public static final double MAX_RPM = 300;
+    double wheelSize = 3.7; //wheel size
+    public static final double MAX_RPM = 300; //max rpm we want to run the motors at
     private final PIDFController[] wheelPIDs = {
             new PIDFController(0), new PIDFController(0), new PIDFController(0), new PIDFController(0)
     };
@@ -39,12 +39,13 @@ public class ChassisMotors {
         back_right_motor = hwMap.get(DcMotorEx.class, "back_right_motor");
         back_left_motor = hwMap.get(DcMotorEx.class, "back_left_motor");
 
+        //setting directions for each motor
         front_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
         front_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_right_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_left_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        //------------for my tuning method----------//
+        //------------for wheel PIDF tuning method----------//
         wheels = new DcMotorEx[]{front_left_motor, front_right_motor, back_left_motor, back_right_motor};
         for (DcMotorEx m : wheels) {
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -147,7 +148,7 @@ public class ChassisMotors {
         double circumference = Math.PI * wheelSize;
         double rotations = -inches/circumference;
         int encoderTarget = (int)(rotations*encoderCPM);
-        encoderTarget *= -1; //backwards is towards shooter
+      //  encoderTarget *= -1; //backwards is towards shooter
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -196,7 +197,7 @@ public class ChassisMotors {
         double circumference = Math.PI * wheelSize;
         double rotations = inches/circumference;
         int encoderTarget = (int)(rotations*encoderCPM);
-        encoderTarget *= -1; //negative is towards intake
+  //      encoderTarget *= -1; //negative is towards intake
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -238,6 +239,7 @@ public class ChassisMotors {
         return back_right_motor.getVelocity();
     }
 
+
     public double getFrontLeftTicks() {
         return front_left_motor.getCurrentPosition();
     }
@@ -275,8 +277,7 @@ public class ChassisMotors {
         return (getBackRightTicksTravelled() - startTicks)/encoderCPM*wheelSize;
     }
 
-
-
+    //-------------RPM GETTERS-------------//
     public double getFrontLeftRPM() {
         return ((getFrontLeftTicksPerSec()/encoderCPM) * 60);
     }

@@ -32,12 +32,12 @@ public class kSTuner extends OpMode {
         if (gamepad1.dpadUpWasPressed()) {kS1 += currentIdx;}
         if (gamepad1.dpadDownWasPressed()) {kS1 -= currentIdx;}
 
-        flywheel.setBotMotorPower(kS1);
+        flywheel.setPollenMotorPower(kS1);
 
         telemetry.addData("Step", "%.6f", currentIdx);
         telemetry.addData("kS", "%.6f", kS1);
-        telemetry.addData("RPM", flywheel.getBotRPM());
-        telemetry.addData("Ticks per Sec", flywheel.getBotTicksPerSec());
+        telemetry.addData("RPM", flywheel.getPollenRPM());
+        telemetry.addData("Ticks per Sec", flywheel.getPollenTicksPerSec());
 
     }
 }

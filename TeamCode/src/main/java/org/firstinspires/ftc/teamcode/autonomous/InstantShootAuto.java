@@ -16,8 +16,8 @@ public class InstantShootAuto extends LinearOpMode {
 
         if (opModeIsActive()) {
             sleep(2000);
-            flyWheel.setBotMotorRPM(pollenGoalRPM);
-            flyWheel.setTopMotorRPM(nectarGoalRPM);
+            flyWheel.setPollenMotorRPM(pollenGoalRPM);
+            flyWheel.setNectarMotorRPM(nectarGoalRPM);
             sleep(10000);
             flyWheel.stopMotors();
         }
