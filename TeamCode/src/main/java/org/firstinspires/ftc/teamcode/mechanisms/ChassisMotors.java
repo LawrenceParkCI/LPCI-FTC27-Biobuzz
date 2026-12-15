@@ -139,8 +139,8 @@ public class ChassisMotors {
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         double circumference = Math.PI * wheelSize;
-        double rotations = -inches/circumference;
-        int encoderTarget = (int)(rotations*encoderCPM);
+        double rotations = inches/circumference;
+        int encoderTarget = (int)(rotations*encoderCPM); //negative because moving backwards
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -161,6 +161,8 @@ public class ChassisMotors {
         while (back_left_motor.isBusy() && back_right_motor.isBusy() &&
         front_left_motor.isBusy() && front_right_motor.isBusy()) {
             telemetry.addData("Target: ", encoderTarget);
+
+            //TOFIX why are the current positions positive when driving backwards?
             telemetry.addData("FL", front_left_motor.getCurrentPosition());
             telemetry.addData("FR", front_right_motor.getCurrentPosition());
             telemetry.addData("BL", back_left_motor.getCurrentPosition());
