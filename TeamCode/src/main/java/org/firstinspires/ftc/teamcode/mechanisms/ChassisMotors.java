@@ -131,6 +131,12 @@ public class ChassisMotors {
         setFrontRightMotor(-speed);
     }
 
+    /**
+     * Backwards is towards shooter
+     * @param speed
+     * @param inches
+     * @param telemetry
+     */
     public void moveBackwardDistance(double speed, double inches, Telemetry telemetry) {
         stopAllMotors();
         back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
@@ -139,8 +145,9 @@ public class ChassisMotors {
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         double circumference = Math.PI * wheelSize;
-        double rotations = inches/circumference;
-        int encoderTarget = (int)(rotations*encoderCPM); //negative because moving backwards
+        double rotations = -inches/circumference;
+        int encoderTarget = (int)(rotations*encoderCPM);
+        encoderTarget *= -1; //backwards is towards shooter
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -173,6 +180,12 @@ public class ChassisMotors {
         stopAllMotors();
    }
 
+    /**
+     * Forward is towards intake
+     * @param speed
+     * @param inches
+     * @param telemetry
+     */
     public void moveForwardDistance(double speed,double inches, Telemetry telemetry) {
         stopAllMotors();
         back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
@@ -183,6 +196,7 @@ public class ChassisMotors {
         double circumference = Math.PI * wheelSize;
         double rotations = inches/circumference;
         int encoderTarget = (int)(rotations*encoderCPM);
+        encoderTarget *= -1; //negative is towards intake
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);

@@ -46,18 +46,18 @@ public class AutoShootPark extends LinearOpMode {
             flyWheels.stopMotors();
 
             //Grab More Balls
-            motors.moveForwardDistance(0.3, 1, telemetry);
+            motors.moveBackwardDistance(0.3, 1, telemetry);
             sleep(1000);
-//            motors.turnLeft(0.6, 180);
-//            sleep(1000);
-//            intake.intakeDirForward();
-//            intake.setIntakeMotorPower(0.6);
-//            sleep(1000);
-//            motors.moveForwardDistance(0.3, 2, telemetry);
-//            sleep(1000);
-//            motors.stopAllMotors();
-//            sleep(2000);
-//            intake.setIntakeMotorPower(0);
+            motors.turnLeft(0.6, 180);
+            sleep(1000);
+            intake.intakeDirForward();
+            intake.setIntakeMotorPower(0.6);
+            sleep(1000);
+            motors.moveForwardDistance(0.3, 2, telemetry);
+            sleep(1000);
+            motors.stopAllMotors();
+            sleep(2000);
+            intake.setIntakeMotorPower(0);
 
             //Park
             motors.turnLeft(0.5, 90);
