@@ -42,8 +42,8 @@ public class ChassisMotors {
         //TOFIX What is this? Why is front left and back right reversed?
         front_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
         front_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_right_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_left_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         //------------for my tuning method----------//
         wheels = new DcMotorEx[]{front_left_motor, front_right_motor, back_left_motor, back_right_motor};
