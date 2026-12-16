@@ -18,7 +18,7 @@ public class ChassisMotors {
     private DcMotorEx front_right_motor, front_left_motor, back_right_motor, back_left_motor; //Chassis motors
     double encoderCPM = 460.8;
     double startTicks = 0.0;
-    double wheelSize = 3.7;
+    public double wheelSize = 3.7; //in
     public static final double MAX_RPM = 300;
     private final PIDFController[] wheelPIDs = {
             new PIDFController(0), new PIDFController(0), new PIDFController(0), new PIDFController(0)
@@ -30,7 +30,7 @@ public class ChassisMotors {
     private final double[] kD = {0, 0, 0, 0};
 
     private DcMotorEx[] wheels; // 0 = FL, 1 = FR, 2 = BL, 3 = BR
-    IMU imu;
+    public IMU imu;
 
     public void init(HardwareMap hwMap) {
         //---------------CHASSIS---------------//
@@ -42,8 +42,8 @@ public class ChassisMotors {
         //TOFIX What is this? Why is front left and back right reversed?
         front_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
         front_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_right_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_left_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         //------------for my tuning method----------//
         wheels = new DcMotorEx[]{front_left_motor, front_right_motor, back_left_motor, back_right_motor};
