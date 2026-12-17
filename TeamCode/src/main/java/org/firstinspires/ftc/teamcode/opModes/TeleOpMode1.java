@@ -90,35 +90,36 @@ public class TeleOpMode1 extends OpMode {
             reversedDrive = !reversedDrive;
         }
         lastToggleButton = toggleButton;
-
-        double axial = -gamepad1.left_stick_y;
-        double lateral = -gamepad1.left_stick_x;
-        double yaw = gamepad1.right_stick_x;
+        //joystick inputs to direction
+        double y = -gamepad1.left_stick_y;
+        double x = gamepad1.left_stick_x;
+        double rx = gamepad1.right_stick_x;
 
         //swap the front (forward/back and strafe flip, turning stays the same)
         if (reversedDrive) {
-            axial = -axial;
-            lateral = -lateral;
+            y = -y;
+            x = -x;
         }
 
-        double frontLeftPower  = axial + lateral + yaw;
-        double frontRightPower = axial - lateral - yaw;
-        double backLeftPower   = axial + lateral - yaw;
-        double backRightPower  = axial - lateral + yaw;
+        //each motors power relative to joystick position
+        double frontLeftPower  = y + x + rx;
+        double frontRightPower = y - x - rx;
+        double backLeftPower   = y - x + rx;
+        double backRightPower  = y + x - rx;
 
-        //normalizing values
+        //normalize value
         double max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
         max = Math.max(max, Math.abs(backLeftPower));
         max = Math.max(max, Math.abs(backRightPower));
 
         if (max > 1.0) {
-            frontLeftPower /= max;
+            frontLeftPower  /= max;
             frontRightPower /= max;
-            backLeftPower /= max;
-            backRightPower /= max;
+            backLeftPower   /= max;
+            backRightPower  /= max;
         }
-        //setting speeds
-        //chassisMotors.driveVelocity(frontLeftPower, frontRightPower, backLeftPower, backRightPower);
+
+        //setting it up
         chassisMotors.setFrontLeftMotor(frontLeftPower);
         chassisMotors.setFrontRightMotor(frontRightPower);
         chassisMotors.setBackRightMotor(backRightPower);

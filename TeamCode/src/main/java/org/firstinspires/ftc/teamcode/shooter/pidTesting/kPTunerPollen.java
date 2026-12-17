@@ -1,21 +1,19 @@
 package org.firstinspires.ftc.teamcode.shooter.pidTesting;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.FlywheelMotors;
 
 @TeleOp
-@Disabled
-
-public class kVTunerBot extends OpMode {
+public class kPTunerPollen extends OpMode {
     FlywheelMotors flywheel = new FlywheelMotors();
-    public static double kV = 0.000157;
-    public double kS = 0.068;
+    public static double kV1 = 0.000152;
+    public double kS1 = 0.097;
+    public double kP1 = 0.0001;
     public double goalRPM = 1200;
     double []increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
-    int incrementIdx = 4;
+    int incrementIdx = 2;
 
     @Override
     public void init() {
@@ -40,17 +38,19 @@ public class kVTunerBot extends OpMode {
 
         double currentIdx = increments[incrementIdx];
 
-        if (gamepad1.dpadUpWasPressed()) {kV += currentIdx;}
-        if (gamepad1.dpadDownWasPressed()) {kV -= currentIdx;}
+        if (gamepad1.dpadUpWasPressed()) {kP1 += currentIdx;}
+        if (gamepad1.dpadDownWasPressed()) {kP1 -= currentIdx;}
 
-        double power = (kV * goalRPM) + kS;
-        flywheel.setNectarMotorPower(power);
+        double feedForward = (kV1 * goalRPM) + kS1;
+        double error = goalRPM - flywheel.getPollenRPM();
+        double feedBack = error * kP1;
+
+        flywheel.setPollenMotorPower(feedForward + feedBack);
 
         telemetry.addData("Step", "%.6f", currentIdx);
-        telemetry.addData("kS", "%.6f", kS);
-        telemetry.addData("kV", "%.6f", kV);
-        telemetry.addData("RPM", flywheel.getNectarRPM());
-        telemetry.addData("Ticks per Sec", flywheel.getNectarTicksPerSec());
+        telemetry.addData("kP", "%.6f", kP1);
+        telemetry.addData("RPM", flywheel.getPollenRPM());
+        telemetry.addData("Ticks per Sec", flywheel.getPollenTicksPerSec());
 
     }
 }

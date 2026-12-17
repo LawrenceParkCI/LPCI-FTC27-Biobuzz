@@ -23,7 +23,7 @@ public class ChassisMotors {
     private final PIDFController[] wheelPIDs = {
             new PIDFController(0), new PIDFController(0), new PIDFController(0), new PIDFController(0)
     };
-    private final double[] kS =  {0.011, 0.036, 0.011, 0.011};
+    private final double[] kS = {0.011, 0.036, 0.011, 0.011};
     private final double[] kV = {0.003042, 0.003, 0.003040, 0.003050};
     private final double[] kP = {0, 0, 0, 0};
     private final double[] kI = {0, 0, 0, 0};
@@ -63,18 +63,22 @@ public class ChassisMotors {
     }
 
     //----------SET CHASSIS POWER------------//
-    public void setFrontRightMotor (double power) {
+    public void setFrontRightMotor(double power) {
         front_right_motor.setPower(power);
     }
-    public void setFrontLeftMotor (double power) {
+
+    public void setFrontLeftMotor(double power) {
         front_left_motor.setPower(power);
     }
-    public void setBackRightMotor (double power) {
+
+    public void setBackRightMotor(double power) {
         back_right_motor.setPower(power);
     }
-    public void setBackLeftMotor (double power) {
+
+    public void setBackLeftMotor(double power) {
         back_left_motor.setPower(power);
     }
+
     public void stopAllMotors() {
         setBackLeftMotor(0);
         setFrontLeftMotor(0);
@@ -109,7 +113,7 @@ public class ChassisMotors {
         double currentDegrees = 0;
         while (currentDegrees <= turnAngle) {
             currentDegrees = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
-            setAllMotors(turnSpeed , -turnSpeed , -turnSpeed, turnSpeed);
+            setAllMotors(turnSpeed, -turnSpeed, -turnSpeed, turnSpeed);
         }
 
         stopAllMotors();
@@ -135,6 +139,7 @@ public class ChassisMotors {
 
     /**
      * Backwards is towards shooter
+     *
      * @param speed
      * @param inches
      * @param telemetry
@@ -147,8 +152,8 @@ public class ChassisMotors {
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         double circumference = Math.PI * wheelSize;
-        double rotations = -inches/circumference;
-        int encoderTarget = (int)(rotations*encoderCPM);
+        double rotations = -inches / circumference;
+        int encoderTarget = (int) (rotations * encoderCPM);
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -163,7 +168,7 @@ public class ChassisMotors {
         moveBackward(speed);
 
         while (back_left_motor.isBusy() && back_right_motor.isBusy() &&
-        front_left_motor.isBusy() && front_right_motor.isBusy()) {
+                front_left_motor.isBusy() && front_right_motor.isBusy()) {
             telemetry.addData("Target: ", encoderTarget);
 
             //TOFIX why are the current positions positive when driving backwards?
@@ -175,15 +180,16 @@ public class ChassisMotors {
             telemetry.update();
         }
         stopAllMotors();
-   }
+    }
 
     /**
      * Forward is towards intake
+     *
      * @param speed
      * @param inches
      * @param telemetry
      */
-    public void moveForwardDistance(double speed,double inches, Telemetry telemetry) {
+    public void moveForwardDistance(double speed, double inches, Telemetry telemetry) {
 
         back_left_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         back_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
@@ -191,8 +197,8 @@ public class ChassisMotors {
         front_right_motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         double circumference = Math.PI * wheelSize;
-        double rotations = inches/circumference;
-        int encoderTarget = (int)(rotations*encoderCPM);
+        double rotations = inches / circumference;
+        int encoderTarget = (int) (rotations * encoderCPM);
 
         back_left_motor.setTargetPosition(encoderTarget);
         back_right_motor.setTargetPosition(encoderTarget);
@@ -208,24 +214,28 @@ public class ChassisMotors {
 
         while (back_left_motor.isBusy() || back_right_motor.isBusy() ||
                 front_left_motor.isBusy() || front_right_motor.isBusy()) {
-                telemetry.addData("FL", front_left_motor.getCurrentPosition());
-                telemetry.addData("FR", front_right_motor.getCurrentPosition());
-                telemetry.addData("BL", back_left_motor.getCurrentPosition());
-                telemetry.addData("BR", back_right_motor.getCurrentPosition());
+            telemetry.addData("FL", front_left_motor.getCurrentPosition());
+            telemetry.addData("FR", front_right_motor.getCurrentPosition());
+            telemetry.addData("BL", back_left_motor.getCurrentPosition());
+            telemetry.addData("BR", back_right_motor.getCurrentPosition());
 
-                telemetry.update();
+            telemetry.update();
         }
         stopAllMotors();
     }
+
     public double getFrontLeftTicksPerSec() {
         return front_left_motor.getVelocity();
     }
+
     public double getFrontRightTicksPerSec() {
         return front_right_motor.getVelocity();
     }
+
     public double getBackLeftTicksPerSec() {
         return back_left_motor.getVelocity();
     }
+
     public double getBackRightTicksPerSec() {
         return back_right_motor.getVelocity();
     }
@@ -233,64 +243,80 @@ public class ChassisMotors {
     public double getFrontLeftTicks() {
         return front_left_motor.getCurrentPosition();
     }
+
     public double getFrontRightTicks() {
         return front_right_motor.getCurrentPosition();
     }
+
     public double getBackLeftTicks() {
         return back_left_motor.getCurrentPosition();
     }
+
     public double getBackRightTicks() {
         return back_right_motor.getCurrentPosition();
     }
-    public double getFrontLeftTicksTravelled(){
+
+    public double getFrontLeftTicksTravelled() {
         return getFrontLeftTicks() - startTicks;
     }
-    public double getFrontRightTicksTravelled(){
+
+    public double getFrontRightTicksTravelled() {
         return getFrontRightTicks() - startTicks;
     }
-    public double getBackLeftTicksTravelled(){
+
+    public double getBackLeftTicksTravelled() {
         return getBackLeftTicks() - startTicks;
     }
-    public double getBackRightTicksTravelled(){
+
+    public double getBackRightTicksTravelled() {
         return getBackRightTicks() - startTicks;
     }
-    public double getFrontLeftInTravelled(){
-        return (getFrontLeftTicksTravelled() - startTicks)/encoderCPM*wheelSize;
-    }
-    public double getFrontRightInTravelled(){
-        return (getFrontRightTicksTravelled() - startTicks)/encoderCPM*wheelSize;
-    }
-    public double getBackLeftInTravelled(){
-        return (getBackLeftTicksTravelled() - startTicks)/encoderCPM*wheelSize;
-    }
-    public double getBackRightInTravelled(){
-        return (getBackRightTicksTravelled() - startTicks)/encoderCPM*wheelSize;
+
+    public double getFrontLeftInTravelled() {
+        return (getFrontLeftTicksTravelled() - startTicks) / encoderCPM * wheelSize;
     }
 
+    public double getFrontRightInTravelled() {
+        return (getFrontRightTicksTravelled() - startTicks) / encoderCPM * wheelSize;
+    }
+
+    public double getBackLeftInTravelled() {
+        return (getBackLeftTicksTravelled() - startTicks) / encoderCPM * wheelSize;
+    }
+
+    public double getBackRightInTravelled() {
+        return (getBackRightTicksTravelled() - startTicks) / encoderCPM * wheelSize;
+    }
 
 
     public double getFrontLeftRPM() {
-        return ((getFrontLeftTicksPerSec()/encoderCPM) * 60);
+        return ((getFrontLeftTicksPerSec() / encoderCPM) * 60);
     }
+
     public double getFrontRightRPM() {
-        return ((getFrontRightTicksPerSec()/encoderCPM) * 60);
+        return ((getFrontRightTicksPerSec() / encoderCPM) * 60);
     }
+
     public double getBackLefRPM() {
-        return ((getBackLeftTicksPerSec()/encoderCPM) * 60);
+        return ((getBackLeftTicksPerSec() / encoderCPM) * 60);
     }
+
     public double getBackRightRPM() {
-        return ((getBackRightTicksPerSec()/encoderCPM) * 60);
+        return ((getBackRightTicksPerSec() / encoderCPM) * 60);
     }
+
     public double getWheelRPM(int wheel) {
-        return ( -1 * (getWheelTicksPerSec(wheel)/encoderCPM) * 60);
+        return (-1 * (getWheelTicksPerSec(wheel) / encoderCPM) * 60);
     }
 
     public double getWheelTicksPerSec(int wheel) {
         return wheels[wheel].getVelocity();
     }
+
     public void setWheelPower(int wheel, double power) {
         wheels[wheel].setPower(power);
     }
+
     public void setWheelRPM(int wheel, double targetRPM) {
         if (Math.abs(targetRPM) < 1.0) {
             wheels[wheel].setPower(0);
@@ -302,12 +328,14 @@ public class ChassisMotors {
                 + kS[wheel] * Math.signum(targetRPM);
         wheels[wheel].setPower(Math.max(-1.0, Math.min(1.0, power)));
     }
+
     public void driveVelocity(double fl, double fr, double bl, double br) {
         setWheelRPM(0, fl * MAX_RPM);
         setWheelRPM(1, fr * MAX_RPM);
         setWheelRPM(2, bl * MAX_RPM);
         setWheelRPM(3, br * MAX_RPM);
     }
+
     public void strafeLeft(double speed) {
         stopAllMotors();
         setFrontLeftMotor(-speed);
@@ -325,6 +353,7 @@ public class ChassisMotors {
         setFrontRightMotor(-speed);
         setBackRightMotor(speed);
     }
+
     public void strafeLeft(double speed, double seconds) {
         ElapsedTime timer = new ElapsedTime();
         timer.reset();
@@ -354,6 +383,7 @@ public class ChassisMotors {
 
         stopAllMotors();
     }
+
     public void strafeLeft(LinearOpMode opMode, double speed, double seconds) {
         ElapsedTime timer = new ElapsedTime();
         timer.reset();
@@ -381,6 +411,4 @@ public class ChassisMotors {
 
         stopAllMotors();
     }
-
-
 }

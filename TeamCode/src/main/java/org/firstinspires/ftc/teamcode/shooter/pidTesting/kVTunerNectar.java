@@ -1,22 +1,18 @@
 package org.firstinspires.ftc.teamcode.shooter.pidTesting;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.FlywheelMotors;
 
 @TeleOp
-@Disabled
-
-public class kPTunerBot extends OpMode {
+public class kVTunerNectar extends OpMode {
     FlywheelMotors flywheel = new FlywheelMotors();
     public static double kV = 0.000157;
     public double kS = 0.068;
-    public double kP = 0.000001;
     public double goalRPM = 1200;
-    double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
-    int incrementIdx = 2;
+    double []increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
+    int incrementIdx = 4;
 
     @Override
     public void init() {
@@ -41,25 +37,17 @@ public class kPTunerBot extends OpMode {
 
         double currentIdx = increments[incrementIdx];
 
-        if (gamepad1.dpadUpWasPressed()) {
-            kP += currentIdx;
-        }
-        if (gamepad1.dpadDownWasPressed()) {
-            kP -= currentIdx;
-        }
+        if (gamepad1.dpadUpWasPressed()) {kV += currentIdx;}
+        if (gamepad1.dpadDownWasPressed()) {kV -= currentIdx;}
 
-        double feedForward = (kV * goalRPM) + kS;
-        double error = goalRPM - flywheel.getPollenRPM();
-        double feedBack = error * kP;
-
-        flywheel.setPollenMotorPower(feedForward + feedBack);
+        double power = (kV * goalRPM) + kS;
+        flywheel.setNectarMotorPower(power);
 
         telemetry.addData("Step", "%.6f", currentIdx);
-        telemetry.addData("kP", "%.6f", kP);
-        telemetry.addData("RPM", flywheel.getPollenRPM());
-        telemetry.addData("Ticks per Sec", flywheel.getPollenTicksPerSec());
+        telemetry.addData("kS", "%.6f", kS);
+        telemetry.addData("kV", "%.6f", kV);
+        telemetry.addData("RPM", flywheel.getNectarRPM());
+        telemetry.addData("Ticks per Sec", flywheel.getNectarTicksPerSec());
 
     }
 }
-
-
