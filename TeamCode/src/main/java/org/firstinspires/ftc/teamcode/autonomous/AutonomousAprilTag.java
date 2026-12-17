@@ -165,8 +165,8 @@ public class AutonomousAprilTag extends LinearOpMode {
 
         while (opModeIsActive() && !isStopRequested() && timer.seconds() < seconds) {
             flywheel.setBothMotorsRPM(SHOOTER_TARGET_RPM);
-            telemetry.addData("Top RPM", "%.0f / %.0f", flywheel.getTopRPM(), SHOOTER_TARGET_RPM);
-            telemetry.addData("Bot RPM", "%.0f / %.0f", flywheel.getBotRPM(), SHOOTER_TARGET_RPM);
+            telemetry.addData("Top RPM", "%.0f / %.0f", flywheel.getNectarRPM(), SHOOTER_TARGET_RPM);
+            telemetry.addData("Bot RPM", "%.0f / %.0f", flywheel.getPollenRPM(), SHOOTER_TARGET_RPM);
             telemetry.update();
         }
     }
