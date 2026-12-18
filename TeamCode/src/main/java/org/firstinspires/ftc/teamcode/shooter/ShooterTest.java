@@ -34,7 +34,7 @@ public class ShooterTest extends OpMode {
             flywheel.stopMotors();
         }
 
-        telemetry.addData("Top RPM:", flywheel.getNectarRPM());
-        telemetry.addData("Bot RPM:", flywheel.getPollenRPM());
+        telemetry.addData("Nectar RPM:", flywheel.getNectarRPM());
+        telemetry.addData("Pollen RPM:", flywheel.getPollenRPM());
     }
 }

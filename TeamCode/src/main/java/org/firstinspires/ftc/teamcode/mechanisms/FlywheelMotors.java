@@ -5,19 +5,24 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 public class FlywheelMotors {
-    private DcMotorEx nectar_motor, pollen_motor; //Flywheel motors
-    //Nectar motor
-    /**
-     * kS = Minimum percent output required to overcome static friction and start moving
-     * kV = Percent output required per RPM to maintain a constant target speed (~1 / max RPM)
-     * kP = Proportional gain, additional percent output applied per RPM of velocity error
-     */
-    private final double kS = 0.000, kV = 0.000167, kP = 0.000032;
-    //Pollen motor
-    private final double kS1 = 0.000, kV1 = 0.000167, kP1 = 0.000022;
-    //68
-    double encoderCPM = 28;
 
+    //Flywheel motors
+    private DcMotorEx nectar_motor, pollen_motor;
+
+    // Motor constants
+    public static final double MAX_SHOOTER_RPM = 5000;
+    static final double ENCODER_CPM = 28;
+    /**
+     * PID constants.
+     * kFF = Feed forward constant - motor power required to achieve a desired speed
+     *       without any feedback
+     * kP  = Proportional gain, additional percent output applied per RPM of velocity error
+     */
+    // Feed forward constant
+    // 95% of the output should be around 5000 rpm with a full battery.
+    private static final double K_FF = 0.95 / MAX_SHOOTER_RPM;
+    // Proportional gain based on tuning using the KpTunerPollen class
+    private final double K_P = 0.001;
 
 
     public void init(HardwareMap hwMap) {
@@ -43,34 +48,38 @@ public class FlywheelMotors {
 
     //--------------SET MOTOR RPM-----------------//
     public void setBothMotorsRPM (double targetRPM) {
+        // FIXME: Call the individual routines... setPollenMotorRPM(targetRPM)...
         //error = targetRPM - currentRPM
-        double error = targetRPM - getNectarRPM();
-        double error1 = targetRPM - getPollenRPM();
-
-        //feedforward = (velocity gain * target RPM) + static friction gain
-        double ff = (kV * targetRPM) + kS;
-        double ff1 = (kV1 * targetRPM) + kS1;
-
-        //feedback = error * proportional gain
-        double fb = error * kP;
-        double fb1 = error1 * kP1;
-
-        //power = feedforward + feedback
-        double power = ff + fb;
-        double power1 = ff1 + fb1;
-
-        setNectarMotorPower(power);
-        setPollenMotorPower(power1);
+//        double error = targetRPM - getNectarRPM();
+//        double error1 = targetRPM - getPollenRPM();
+//
+//        //feedforward = (velocity gain * target RPM) + static friction gain
+//        double ff = (kV * targetRPM) + kS;
+//        double ff1 = (kV1 * targetRPM) + kS1;
+//
+//        //feedback = error * proportional gain
+//        double fb = error * kP;
+//        double fb1 = error1 * kP1;
+//
+//        //power = feedforward + feedback
+//        double power = ff + fb;
+//        double power1 = ff1 + fb1;
+//
+//        setNectarMotorPower(power);
+//        setPollenMotorPower(power1);
     }
     public void setPollenMotorRPM(double targetRPM) {
+
+        // FIXME: limit the target RPM to the max controllable range
+
         //error = targetRPM - currentRPM
         double error = targetRPM - getPollenRPM();
 
-        //feedforward = (velocity gain * target RPM) + static friction gain
-        double ff = (kV1 * targetRPM) + kS1;
+        //feedforward = targetVelocity output without PID.
+        double ff = targetRPM * K_FF;
 
         //feedback = error * proportional gain
-        double fb = error * kP1;
+        double fb = error * K_P;
 
         //power = feedforward + feedback
         double power = ff + fb;
@@ -80,11 +89,11 @@ public class FlywheelMotors {
         //error = targetRPM - currentRPM
         double error = targetRPM - getNectarRPM();
 
-        //feedforward = (velocity gain * target RPM) + static friction gain
-        double ff = (kV * targetRPM) + kS;
+        //feedforward = targetVelocity output without PID.
+        double ff = targetRPM * K_FF;
 
         //feedback = error * proportional gain
-        double fb = error * kP;
+        double fb = error * K_P;
 
         //power = feedforward + feedback
         double power = ff + fb;
@@ -110,9 +119,9 @@ public class FlywheelMotors {
         return pollen_motor.getVelocity();
     }
     public double getNectarRPM() {
-        return ((getNectarTicksPerSec()/encoderCPM) * 60);
+        return Math.round((getNectarTicksPerSec()/ ENCODER_CPM) * 60);
     }
     public double getPollenRPM() {
-        return ((getPollenTicksPerSec()/encoderCPM) * 60);
+        return Math.round((getPollenTicksPerSec()/ ENCODER_CPM) * 60);
     }
 }
