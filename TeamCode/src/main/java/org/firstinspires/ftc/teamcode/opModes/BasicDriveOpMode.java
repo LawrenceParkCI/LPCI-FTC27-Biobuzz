@@ -18,6 +18,7 @@ public class BasicDriveOpMode extends OpMode {
     @Override
     public void loop() {
         //joystick inputs to direction
+        //FIXME: Apply radial deadbanding
         double y = -gamepad1.left_stick_y;
         double x = gamepad1.left_stick_x;
         double rx = gamepad1.right_stick_x;
