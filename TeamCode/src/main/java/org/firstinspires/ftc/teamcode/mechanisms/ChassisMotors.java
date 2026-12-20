@@ -16,6 +16,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class ChassisMotors {
     private DcMotorEx front_right_motor, front_left_motor, back_right_motor, back_left_motor; //Chassis motors
+    // FIXME: variable should be named (counts per revolution) as in encoderCPR
+    //  versus CPM (counts per minute)
+    // FIXME: constants in Java are upper case and static using '_' as the word separator
+    //  static double ENCODER_CPR = 460.85;
     double encoderCPM = 460.8;
     double startTicks = 0.0;
     public double wheelSize = 3.7; //in
@@ -39,11 +43,15 @@ public class ChassisMotors {
         back_right_motor = hwMap.get(DcMotorEx.class, "back_right_motor");
         back_left_motor = hwMap.get(DcMotorEx.class, "back_left_motor");
 
-        //TOFIX What is this? Why is front left and back right reversed?
-        front_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
-        front_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        back_right_motor.setDirection(DcMotorSimple.Direction.FORWARD);
-        back_left_motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        // Set the motor directions for the left and right side.
+        // One side is reversed because the motors are mounted in opposite
+        // orientations on the two sides (pointing away from the center
+        // of the robot).
+        front_right_motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        back_right_motor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        front_left_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        back_left_motor.setDirection(DcMotorSimple.Direction.FORWARD);
 
         //------------for my tuning method----------//
         wheels = new DcMotorEx[]{front_left_motor, front_right_motor, back_left_motor, back_right_motor};
