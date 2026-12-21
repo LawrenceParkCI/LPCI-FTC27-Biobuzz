@@ -11,18 +11,20 @@ public class FlywheelMotors {
 
     // Motor constants
     public static final double MAX_SHOOTER_RPM = 5000;
+    // FIXME this variable should be named CPR (counts per revolution),
+    //  not CPM (counts per minute).
     static final double ENCODER_CPM = 28;
-    /**
+    /*
      * PID constants.
-     * kFF = Feed forward constant - motor power required to achieve a desired speed
-     *       without any feedback
-     * kP  = Proportional gain, additional percent output applied per RPM of velocity error
+     * K_FF = Feed forward constant - motor power required to achieve a desired speed
+     *        without any feedback
+     * K_P  = Proportional gain, additional percent output applied per RPM of velocity error
      */
     // Feed forward constant
     // 95% of the output should be around 5000 rpm with a full battery.
     private static final double K_FF = 0.95 / MAX_SHOOTER_RPM;
     // Proportional gain based on tuning using the KpTunerPollen class
-    private final double K_P = 0.001;
+    private static final double K_P = 0.001;
 
 
     public void init(HardwareMap hwMap) {
@@ -40,7 +42,7 @@ public class FlywheelMotors {
 
         //Setting motor directions
         nectar_motor.setDirection(DcMotorSimple.Direction.FORWARD);
-        pollen_motor.setDirection(DcMotorSimple.Direction.FORWARD);
+        pollen_motor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
     //----------SET MOTOR POWER----------//
     public void setNectarMotorPower(double power) { nectar_motor.setPower(power);}
@@ -71,6 +73,11 @@ public class FlywheelMotors {
     public void setPollenMotorRPM(double targetRPM) {
 
         // FIXME: limit the target RPM to the max controllable range
+        //  +/- MAX_SHOOTER_RPM
+        // TODO: write a calcPidOutput routine that calculates
+        //  the PID output.  When the setpoint is zero, the
+        //  PID should be disabled so the shooter coasts to
+        //  a stop.
 
         //error = targetRPM - currentRPM
         double error = targetRPM - getPollenRPM();

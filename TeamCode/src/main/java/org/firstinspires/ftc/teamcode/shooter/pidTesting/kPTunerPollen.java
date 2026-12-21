@@ -57,7 +57,7 @@ public class kPTunerPollen extends OpMode {
         double feedBack = error * kP1;
 
         if (gamepad1.left_bumper) {
-            flywheel.setPollenMotorPower(gamepad1.right_stick_y);
+            flywheel.setPollenMotorPower(-gamepad1.right_stick_y);
         }
         else {
             flywheel.setPollenMotorPower(feedForward + feedBack);

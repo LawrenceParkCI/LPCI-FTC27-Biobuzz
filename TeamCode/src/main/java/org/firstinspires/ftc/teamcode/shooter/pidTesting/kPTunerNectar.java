@@ -60,7 +60,7 @@ public class kPTunerNectar extends OpMode {
         double feedBack = error * kP;
 
         if (gamepad1.left_bumper) {
-            flywheel.setNectarMotorPower(gamepad1.right_stick_y);
+            flywheel.setNectarMotorPower(-gamepad1.right_stick_y);
         }
         else {
             flywheel.setNectarMotorPower(feedForward + feedBack);
