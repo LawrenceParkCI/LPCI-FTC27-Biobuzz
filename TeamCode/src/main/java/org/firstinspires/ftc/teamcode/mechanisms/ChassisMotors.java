@@ -35,6 +35,9 @@ public class ChassisMotors {
 
     private DcMotorEx[] wheels; // 0 = FL, 1 = FR, 2 = BL, 3 = BR
     public IMU imu;
+    public double headingOffset = 0;
+
+    public static double MAX_ROTATION_PCT = .5;
 
     public void init(HardwareMap hwMap) {
         //---------------CHASSIS---------------//
@@ -58,6 +61,7 @@ public class ChassisMotors {
         for (DcMotorEx m : wheels) {
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
+        setBrakeMode(DcMotor.ZeroPowerBehavior.FLOAT);
 
         //--------------IMU-----------------//2
         imu = hwMap.get(IMU.class, "imu");
@@ -68,6 +72,12 @@ public class ChassisMotors {
                 RevHubOrientationOnRobot.UsbFacingDirection.UP
         );
         imu.initialize(new IMU.Parameters(orient));
+    }
+
+    public void setBrakeMode(DcMotor.ZeroPowerBehavior mode) {
+        for (DcMotorEx m: wheels) {
+            m.setZeroPowerBehavior(mode);
+        }
     }
 
     //----------SET CHASSIS POWER------------//
@@ -94,12 +104,24 @@ public class ChassisMotors {
         setBackRightMotor(0);
     }
 
+    // FIXME: This routine sets the power, not the speed.
+    //  Setting the speed necessarily requires a PID.
     public void setAllMotors(double backLeftSpeed, double frontLeftSpeed, double backRightSpeed, double frontRightSpeed) {
         setBackLeftMotor(backLeftSpeed);
         setFrontLeftMotor(frontLeftSpeed);
 
         setBackRightMotor(backRightSpeed);
         setFrontRightMotor(frontRightSpeed);
+    }
+
+    public void setMotorPower(double frontLeftPower, double frontRightPower,
+                              double backLeftPower, double backRightPower) {
+
+        setFrontLeftMotor(frontLeftPower);
+        setFrontRightMotor(frontRightPower);
+
+        setBackLeftMotor(backLeftPower);
+        setBackRightMotor(backRightPower);
     }
 
     //------- AUTONOMOUS METHODS -------
@@ -125,6 +147,33 @@ public class ChassisMotors {
         }
 
         stopAllMotors();
+    }
+
+    public void setHeading(double heading) {
+        headingOffset = 0;
+        headingOffset = -getHeading();
+    }
+
+    public double getHeading() {
+        // The angle is ranged between -360 to +360 degrees
+        // the value is negated because the imu returns counter-clockwise as positive.
+        return (-imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES) + headingOffset) % 360.0;
+    }
+
+    public double getHeadingError(double goalHeading) {
+
+        double error = (goalHeading - getHeading()) % 360;
+
+        // Normalize the error in the +- 180 range.
+        if (error < -180) {
+            error += 360;
+        }
+
+        if (error > 180) {
+            error -= 360.0;
+        }
+
+        return error;
     }
 
     public void moveForward(double speed) {
@@ -305,6 +354,7 @@ public class ChassisMotors {
         return ((getFrontRightTicksPerSec() / encoderCPM) * 60);
     }
 
+    // FIXME spelling 'Lef'
     public double getBackLefRPM() {
         return ((getBackLeftTicksPerSec() / encoderCPM) * 60);
     }
